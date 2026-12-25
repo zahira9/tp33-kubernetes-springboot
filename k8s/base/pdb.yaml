@@ -1,0 +1,12 @@
+# PodDisruptionBudget : un drain de noeud ne peut pas retirer plus d'un pod
+# a la fois -> le service reste disponible pendant une maintenance.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: catalogue
+  namespace: tp33
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: catalogue
